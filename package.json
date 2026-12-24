@@ -3,7 +3,7 @@
     "node": ">=26.0.0 <27.0.0"
   },
   "dependencies": {
-    "svelte": "^5.60.2"
+    "svelte": "^5.61.1"
   },
   "scripts": {
     "build": "vite build",
@@ -15,12 +15,12 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.15.0",
-    "svelte-check-native": "^1.17.0",
+    "svelte-check-native": "^1.18.2",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.4"
   },
   "overrides": {
     "minimatch": "11.0.1"
