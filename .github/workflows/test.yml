@@ -1,0 +1,30 @@
+name: Test
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "test-${{ github.event.pull_request.number }}"
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Install NodeJS
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: "package.json"
+      - name: Install dependencies
+        run: npm ci
+      - name: Lint JavaScript and Svelte
+        run: npm run lint
+      - name: Check Svelte components
+        run: npm run check:svelte
+      - name: Build site
+        run: npm run build
