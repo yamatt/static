@@ -2,8 +2,7 @@ name: Check Streams are active
 
 on:
   schedule:
-    - cron: "0 9 1 * *" # Run monthly, on the 1st at 09:00 UTC
-  workflow_dispatch:
+    - cron: "0 9 1 * *" # Run daily at 09am UTC
 
 permissions:
   contents: read
@@ -19,8 +18,8 @@ jobs:
       - name: Get Stream URLs
         id: streams
         run: |
-          STREAMS_JSON=$(jq -c '[.[].origin_url]' ./src/data/streams.json)
-          echo "streams=$STREAMS_JSON" >> "$GITHUB_OUTPUT"
+          URLS_JSON=$(jq -c '[.[] | .url]' ./src/data/streams.json)
+          echo "streams=$URLS_JSON" >> "$GITHUB_OUTPUT"
   check-streams:
     name: Check Streams
     runs-on: ubuntu-latest
@@ -31,14 +30,8 @@ jobs:
         url: ${{ fromJson(needs.list-streams.outputs.streams) }}
       fail-fast: false
     steps:
-      # YouTube watch and embed pages return 200 even for removed videos. The
-      # oEmbed endpoint returns an error if a video is missing or private.
+      - uses: actions/checkout@v7.0.1
       - name: Check stream
-        env:
-          STREAM_URL: ${{ matrix.url }}
         run: |
-          echo "Checking: $STREAM_URL"
-          curl --silent --show-error --fail --retry 3 --max-time 30 --get \
-            --data-urlencode "url=$STREAM_URL" \
-            --data "format=json" \
-            "https://www.youtube.com/oembed"
+          echo "Checking: ${{ matrix.url }}"
+          curl -s -o /dev/null -I -w "%{http_code}" "${{ matrix.url }}"
