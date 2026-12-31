@@ -18,7 +18,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-svelte": "^3.24.1",
     "globals": "^17.15.1",
-    "svelte-check-native": "^1.18.2",
+    "svelte-check-native": "^2.2.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.5"
   },
